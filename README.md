@@ -1,228 +1,228 @@
-# .NET Backend Blueprint
-A comprehensive .NET 10 backend template using .NET Aspire for local development and deployment to Azure. This template provides a modern, cloud-ready API with authentication, authorization and database integration.
+# Plantilla de Backend .NET
+Una plantilla completa de backend .NET 10 que utiliza .NET Aspire para desarrollo local y despliegue en Azure. Esta plantilla proporciona una API moderna y lista para la nube con autenticación, autorización e integración de base de datos.
 
-## Overview
+## Descripción General
 
-This template includes:
+Esta plantilla incluye:
 
-- **.NET 10 Web API** with Entity Framework Core and PostgreSQL
-- **Vertical Slice Architecture** with feature-based organization
-- **Keycloak authentication** for JWT-based security
-- **Global error handling** for consistent API responses
-- **.NET Aspire** orchestration for local development
-- **Azure Container Apps** deployment ready
-- **CI/CD pipeline** for GitHub Actions
+- **API Web .NET 10** con Entity Framework Core y PostgreSQL
+- **Arquitectura de Corte Vertical (Vertical Slice Architecture)** con organización basada en características
+- **Autenticación Keycloak** para seguridad basada en JWT
+- **Manejo global de errores** para respuestas de API consistentes
+- **Orquestación .NET Aspire** para desarrollo local
+- **Lista para despliegue en Azure Container Apps**
+- **Pipeline CI/CD** para GitHub Actions
 
-## Prerequisites
+## Requisitos Previos
 
-Before getting started, ensure you have the following tools installed:
+Antes de comenzar, asegúrate de tener instaladas las siguientes herramientas:
 
-- **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)** - The latest .NET SDK
-- **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** - For containerized services (PostgreSQL, Keycloak)
-- **[.NET Aspire CLI](https://learn.microsoft.com/dotnet/aspire/cli/install)** - To run the application locally
-- **[Azure Developer CLI (azd)](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd)** - For Azure deployment
+- **[.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)** - El SDK más reciente de .NET
+- **[Docker Desktop](https://www.docker.com/products/docker-desktop/)** - Para servicios en contenedores (PostgreSQL, Keycloak)
+- **[.NET Aspire CLI](https://learn.microsoft.com/dotnet/aspire/cli/install)** - Para ejecutar la aplicación localmente
+- **[Azure Developer CLI (azd)](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd)** - Para despliegue en Azure
 
-## Getting Started
+## Primeros Pasos
 
-### Running the Project Locally
+### Ejecutar el Proyecto Localmente
 
-1. **Navigate to the root directory** of the project
-2. **Run the application** using .NET Aspire:
+1. **Navega al directorio raíz** del proyecto
+2. **Ejecuta la aplicación** usando .NET Aspire:
    ```bash
    dotnet run --project src/TemplateApp.AppHost
    ```
-   Or alternatively:
+   O alternativamente:
    ```bash
    aspire run
    ```
 
-3. **Access the Aspire Dashboard** using the URL provided in the terminal output
+3. **Accede al Panel de Aspire** usando la URL proporcionada en la salida de la terminal
 
-### Testing the API
+### Probando la API
 
-Once the application is running, you can test the API using:
+Una vez que la aplicación esté en ejecución, puedes probar la API usando:
 
-- **Swagger UI**: Navigate to http://localhost:5082/swagger to explore and test the API endpoints interactively
-- **Aspire Dashboard**: Monitor application health, logs, and metrics through the dashboard
+- **Swagger UI**: Navega a http://localhost:5082/swagger para explorar y probar los endpoints de la API de forma interactiva
+- **Panel de Aspire**: Monitorea la salud de la aplicación, logs y métricas a través del panel
 
-### Authentication with Keycloak
+### Autenticación con Keycloak
 
-The template uses Keycloak for authentication. Once the application is running:
+La plantilla utiliza Keycloak para autenticación. Una vez que la aplicación esté en ejecución:
 
-#### Testing API with Swagger UI
+#### Probando la API con Swagger UI
 
-1. **Navigate to Swagger UI** at http://localhost:5082/swagger
-2. **Click the "Authorize" button** in the Swagger UI interface
-3. **Complete the OAuth2 flow**:
-   - You'll be redirected to the Keycloak login page
-   - **Login with**: `devuser` / `Password123!`
-   - After successful authentication, you'll be redirected back to Swagger UI
-4. **Test API endpoints**: You can now use all API endpoints in Swagger UI with the obtained access token
+1. **Navega a Swagger UI** en http://localhost:5082/swagger
+2. **Haz clic en el botón "Authorize"** en la interfaz de Swagger UI
+3. **Completa el flujo OAuth2**:
+   - Serás redirigido a la página de inicio de sesión de Keycloak
+   - **Inicia sesión con**: `devuser` / `Password123!`
+   - Después de la autenticación exitosa, serás redirigido de vuelta a Swagger UI
+4. **Prueba los endpoints de la API**: Ahora puedes usar todos los endpoints de la API en Swagger UI con el token de acceso obtenido
 
-#### Managing Keycloak (Admin Access)
+#### Administrando Keycloak (Acceso de Administrador)
 
-If you need to manage Keycloak realm, clients, scopes, or users:
+Si necesitas administrar el realm de Keycloak, clientes, scopes o usuarios:
 
-1. **Access Keycloak Admin Console** from the Aspire Dashboard by clicking on the Keycloak service endpoint
-2. **Login with admin credentials**:
-   - **Username**: `admin`
-   - **Password**: `admin`
+1. **Accede a la Consola de Administración de Keycloak** desde el Panel de Aspire haciendo clic en el endpoint del servicio Keycloak
+2. **Inicia sesión con credenciales de administrador**:
+   - **Nombre de usuario**: `admin`
+   - **Contraseña**: `admin`
 
 
-## Azure Deployment
+## Despliegue en Azure
 
-### Deploy with Azure Developer CLI
+### Desplegar con Azure Developer CLI
 
-1. **Login to Azure**:
+1. **Inicia sesión en Azure**:
    ```bash
    azd auth login
    ```
 
-2. **Initialize the project** (if not already done):
+2. **Inicializa el proyecto** (si aún no lo has hecho):
    ```bash
    azd init
    ```
 
-3. **Deploy to Azure**:
+3. **Despliega en Azure**:
    ```bash
    azd up
    ```
 
-4. Follow the prompts to:
-   - Select your Azure subscription
-   - Choose a deployment region
-   - Provide environment-specific configuration
+4. Sigue las indicaciones para:
+   - Seleccionar tu suscripción de Azure
+   - Elegir una región de despliegue
+   - Proporcionar configuración específica del entorno
 
-The deployment will provision:
-- Azure Container Apps Environment
-- PostgreSQL Flexible Server
-- Container Registry
-- Managed Identity
-- All necessary networking and security configurations
+El despliegue aprovisionará:
+- Entorno de Azure Container Apps
+- Servidor Flexible de PostgreSQL
+- Registro de Contenedores
+- Identidad Administrada
+- Todas las configuraciones necesarias de red y seguridad
 
-## CI/CD Pipelines
+## Pipelines CI/CD
 
 ### GitHub Actions
 
-To set up GitHub Actions CI/CD:
+Para configurar CI/CD con GitHub Actions:
 
-1. **Run the pipeline configuration command**:
+1. **Ejecuta el comando de configuración del pipeline**:
    ```bash
    azd pipeline config --provider github
    ```
 
-2. **Follow the interactive prompts** to configure:
-   - GitHub repository connection
-   - Azure authentication (Federated Identity recommended)
-   - Deployment settings and environments
+2. **Sigue las indicaciones interactivas** para configurar:
+   - Conexión al repositorio de GitHub
+   - Autenticación de Azure (se recomienda Identidad Federada)
+   - Configuración de despliegue y entornos
 
-3. **Commit and push** your changes to trigger the pipeline
+3. **Haz commit y push** de tus cambios para activar el pipeline
 
-## Project Structure
+## Estructura del Proyecto
 
 ```
 ├── src/
-│   ├── TemplateApp.Api/              # Main Web API project
-│   │   ├── Features/                 # Feature-based organization (Vertical Slice Architecture)
-│   │   ├── Data/                     # Entity Framework context and configurations
-│   │   ├── Models/                   # Domain models
-│   │   └── Shared/                   # Shared components (auth, CORS, error handling, etc.)
-│   ├── TemplateApp.AppHost/          # .NET Aspire orchestration
-│   └── TemplateApp.ServiceDefaults/  # Shared service configurations
-├── .github/workflows/                # GitHub Actions workflows
-├── .devcontainer/                    # Dev container configuration
-└── azure.yaml                       # Azure Developer CLI configuration
+│   ├── TemplateApp.Api/              # Proyecto principal de Web API
+│   │   ├── Features/                 # Organización basada en características (Vertical Slice Architecture)
+│   │   ├── Data/                     # Contexto y configuraciones de Entity Framework
+│   │   ├── Models/                   # Modelos de dominio
+│   │   └── Shared/                   # Componentes compartidos (auth, CORS, manejo de errores, etc.)
+│   ├── TemplateApp.AppHost/          # Orquestación de .NET Aspire
+│   └── TemplateApp.ServiceDefaults/  # Configuraciones de servicio compartidas
+├── .github/workflows/                # Workflows de GitHub Actions
+├── .devcontainer/                    # Configuración de contenedor de desarrollo
+└── azure.yaml                       # Configuración de Azure Developer CLI
 ```
 
-## Architecture
+## Arquitectura
 
-This template follows **Vertical Slice Architecture** principles, organizing code by features rather than technical layers. The architecture is structured as follows:
+Esta plantilla sigue los principios de **Arquitectura de Corte Vertical (Vertical Slice Architecture)**, organizando el código por características en lugar de capas técnicas. La arquitectura está estructurada de la siguiente manera:
 
-### Feature Organization
+### Organización de Características
 
-Each feature (like `Items` or `Categories`) in the `Features/` folder contains:
+Cada característica (como `Items` o `Categories`) en la carpeta `Features/` contiene:
 
-- **Feature Endpoints** - A main endpoints class that groups and maps all related routes
-- **Individual Operations** - Each operation (GetItems, CreateItem, UpdateItem, etc.) has its own folder containing:
-  - **Endpoint** - The minimal API endpoint definition with all business logic inline
-  - **DTOs** - Request/response models specific to that operation
+- **Endpoints de Característica** - Una clase principal de endpoints que agrupa y mapea todas las rutas relacionadas
+- **Operaciones Individuales** - Cada operación (GetItems, CreateItem, UpdateItem, etc.) tiene su propia carpeta que contiene:
+  - **Endpoint** - La definición del endpoint de la API mínima con toda la lógica de negocio en línea
+  - **DTOs** - Modelos de solicitud/respuesta específicos para esa operación
 
-### Example Structure
+### Estructura de Ejemplo
 
 ```
 Features/
 ├── Items/
-│   ├── ItemsEndpoints.cs           # Groups all item-related endpoints
-│   ├── Constants/                  # Shared constants for the feature
+│   ├── ItemsEndpoints.cs           # Agrupa todos los endpoints relacionados con items
+│   ├── Constants/                  # Constantes compartidas para la característica
 │   ├── CreateItem/
-│   │   ├── CreateItemEndpoint.cs   # POST endpoint with business logic
-│   │   └── CreateItemDtos.cs       # Request/response DTOs
+│   │   ├── CreateItemEndpoint.cs   # Endpoint POST con lógica de negocio
+│   │   └── CreateItemDtos.cs       # DTOs de solicitud/respuesta
 │   ├── GetItems/
-│   │   ├── GetItemsEndpoint.cs     # GET collection endpoint
-│   │   └── GetItemsDtos.cs         # DTOs for pagination and filtering
+│   │   ├── GetItemsEndpoint.cs     # Endpoint GET de colección
+│   │   └── GetItemsDtos.cs         # DTOs para paginación y filtrado
 │   └── GetItem/
-│       ├── GetItemEndpoint.cs      # GET single item endpoint
-│       └── GetItemDtos.cs          # Single item response DTOs
+│       ├── GetItemEndpoint.cs      # Endpoint GET de un solo item
+│       └── GetItemDtos.cs          # DTOs de respuesta de un solo item
 ```
 
-### Key Principles
+### Principios Clave
 
-This approach promotes:
-- **Self-contained operations** - Each endpoint contains its complete logic flow
-- **Feature cohesion** - All related operations are grouped together
-- **Minimal dependencies** - Each operation only depends on what it needs
-- **Easy testing** - Individual operations can be tested in isolation
-- **Simple maintenance** - Changes to one operation don't affect others
+Este enfoque promueve:
+- **Operaciones autocontenidas** - Cada endpoint contiene su flujo de lógica completo
+- **Cohesión de características** - Todas las operaciones relacionadas están agrupadas juntas
+- **Dependencias mínimas** - Cada operación solo depende de lo que necesita
+- **Pruebas fáciles** - Las operaciones individuales se pueden probar de forma aislada
+- **Mantenimiento simple** - Los cambios en una operación no afectan a otras
 
-## Installing the Template
+## Instalando la Plantilla
 
-To use this template for creating new projects:
+Para usar esta plantilla para crear nuevos proyectos:
 
-1. **Navigate to the template root directory**
-2. **Install the template**:
+1. **Navega al directorio raíz de la plantilla**
+2. **Instala la plantilla**:
    ```bash
    dotnet new install .\
    ```
 
-### Using the Template
+### Usando la Plantilla
 
-Once installed, create a new project using the template:
+Una vez instalada, crea un nuevo proyecto usando la plantilla:
 
 ```bash
-# Create a new project in the current directory
+# Crear un nuevo proyecto en el directorio actual
 dotnet new backend-blueprint
 
-# Create a new project with a specific name
-dotnet new backend-blueprint -n MyAwesomeBackend
+# Crear un nuevo proyecto con un nombre específico
+dotnet new backend-blueprint -n MiBackendIncreible
 ```
 
-### Template Parameters
+### Parámetros de la Plantilla
 
-The template supports the following parameters:
+La plantilla admite los siguientes parámetros:
 
-- `-n|--name`: Name of the project (default: current directory name)
-
-
-## Configuration
-
-### Local Development
-
-The template uses Keycloak for local authentication. Configuration is handled automatically through .NET Aspire service discovery.
-
-**Key features enabled for local development:**
-- **Global error handling** - Consistent error responses across all endpoints
-- **CORS configuration** - Properly configured for local development
-- **Health checks** - Built-in health monitoring endpoints
-- **Logging and telemetry** - Integrated with .NET Aspire dashboard
-
-### Production
-
-In production (Azure), the following are automatically configured:
-- Managed Identity for secure service-to-service communication
-- Azure Database for PostgreSQL
-- Container Apps for scalable hosting
+- `-n|--name`: Nombre del proyecto (predeterminado: nombre del directorio actual)
 
 
-## License
+## Configuración
 
-This template is provided as-is for educational and development purposes.
+### Desarrollo Local
+
+La plantilla utiliza Keycloak para autenticación local. La configuración se maneja automáticamente a través del descubrimiento de servicios de .NET Aspire.
+
+**Características clave habilitadas para desarrollo local:**
+- **Manejo global de errores** - Respuestas de error consistentes en todos los endpoints
+- **Configuración de CORS** - Configurada correctamente para desarrollo local
+- **Health checks** - Endpoints de monitoreo de salud integrados
+- **Logging y telemetría** - Integrado con el panel de .NET Aspire
+
+### Producción
+
+En producción (Azure), lo siguiente se configura automáticamente:
+- Identidad Administrada para comunicación segura entre servicios
+- Azure Database para PostgreSQL
+- Container Apps para alojamiento escalable
+
+
+## Licencia
+
+Esta plantilla se proporciona tal cual para fines educativos y de desarrollo.
